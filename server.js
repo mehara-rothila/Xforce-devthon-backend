@@ -31,6 +31,11 @@ const errorHandler = require('./middleware/errorHandler');
 // Initialize Express app
 const app = express();
 
+// Heroku (and Netlify/Render-style hosts) sit behind one proxy hop.
+// Trusting it lets req.ip and the rate limiters see each visitor's real IP
+// instead of treating every user as the same address.
+app.set('trust proxy', 1);
+
 // --- Migration System ---
 // Initialize the migration registry schema
 const initMigrationSystem = async () => {
