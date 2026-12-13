@@ -307,8 +307,17 @@ const startServer = () => {
     'http://localhost:3000',
     'http://localhost:3002',
     'https://learnify.mehara.io',
+    'https://learnify.mehara.melbourne',
+    'https://mehara.melbourne',
+    'https://www.mehara.melbourne',
     'https://gamifiedlearning12.netlify.app',
-    'https://morning-forest-83026-b8fcac26d856.herokuapp.com'
+    'https://morning-forest-83026-b8fcac26d856.herokuapp.com',
+    // Extra origins can be added without a code change:
+    // ALLOWED_ORIGINS=https://a.example,https://b.example
+    ...(process.env.ALLOWED_ORIGINS || '')
+      .split(',')
+      .map((o) => o.trim().replace(/\/+$/, ''))
+      .filter(Boolean)
   ];
 
   app.use(cors({
